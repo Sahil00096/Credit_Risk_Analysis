@@ -1,131 +1,91 @@
-# Credit Risk Analysis – Exploratory Data Analysis
+# Credit Risk Analysis & Default Prediction
 
 **Author:** Sahil Kumar  
-**Domain:** Data Science | Exploratory Data Analysis | FinTech
+**Domain:** Data Science | FinTech | Machine Learning
 
 ## Project Overview
 
-This project analyzes credit card customer data to identify patterns associated with credit default.
-
-The goal is to explore customer characteristics, repayment behavior, and credit limits to understand how they relate to default risk.
-
-This project demonstrates practical skills in Python, data analysis, data cleaning, and data visualization.
+This project analyzes credit card customer data to identify patterns associated with payment default and builds a Logistic Regression model to predict potential defaults.
 
 ## Dataset
 
-- **Dataset:** Default of Credit Card Clients
-- **Source:** UCI Machine Learning Repository
-- **Dataset ID:** 350
-- **Total Records:** 30,000
-- **Target Variable:** `Y`
-  - `0` – No default
-  - `1` – Default
+- Source: UCI Machine Learning Repository
+- Dataset: Default of Credit Card Clients
+- Records: 30,000
+- Features: 23
+- Target: Default payment next month
 
-## Tools and Technologies
+## Technologies Used
 
 - Python
-- Pandas
-- NumPy
+- Pandas and NumPy
 - Matplotlib
+- Scikit-learn
+- Joblib
 - Google Colab
-- GitHub
 
-## Analysis Performed
+## Project Workflow
 
-1. Dataset loading and exploration.
-2. Understanding columns and data structure.
-3. Credit default distribution analysis.
-4. Repayment status vs. default rate.
-5. Age group vs. default rate.
-6. Credit limit group vs. default rate.
-7. Data visualization using Matplotlib.
+1. Data loading and inspection
+2. Data cleaning and exploratory analysis
+3. Customer age and credit-limit analysis
+4. Repayment behaviour analysis
+5. Data visualization
+6. Logistic Regression model training
+7. Class imbalance handling
+8. Model evaluation and confusion matrix
+9. Threshold analysis
+10. Model saving using Joblib
 
-## Key Findings
+## Model Performance
 
-### 1. Overall Default Rate
+The balanced Logistic Regression model achieved:
 
-- Customers without default: 23,364
-- Customers with default: 6,636
-- Overall default rate: **22.12%**
+| Metric | Result |
+|---|---:|
+| Accuracy | 67.97% |
+| Default Precision | 36.7% |
+| Default Recall | 62% |
+| Default F1-score | 46% |
 
-### 2. Repayment Behavior
+The balanced model improved default recall compared with the original model, while increasing false positives.
 
-Customers with certain delayed repayment statuses showed higher default rates.
+## Visualizations
 
-For example:
-- Repayment status 1: 33.95% default rate.
-- Repayment status 2: 69.14% default rate.
+### Repayment Behaviour
+![Repayment Default Chart](charts/repayment_default_chart.png)
 
-### 3. Age Group Analysis
+### Age Group Analysis
+![Age Default Chart](charts/age_default_chart.png)
 
-The observed default rates varied across age groups:
+### Credit Limit Analysis
+![Credit Limit Chart](charts/credit_limit_default_chart.png)
 
-- 21–29: 22.44%
-- 30–39: 20.43%
-- 40–49: 23.30%
-- 50–59: 25.24%
-- 60+: 26.84%
+### Confusion Matrix
+![Confusion Matrix](charts/confusion_matrix.png)
 
-### 4. Credit Limit Analysis
+## Repository Structure
 
-Customers in lower credit-limit groups showed higher observed default rates.
-
-- 0–50K: 31.79%
-- 50K–100K: 25.80%
-- 100K–200K: 19.48%
-- 200K–500K: 14.80%
-- 500K+: 11.17%
-
-## Project Visualizations
-
-The charts generated during the analysis are available in the `charts/` folder.
-
-- Repayment Status vs. Default Rate
-- Age Group vs. Default Rate
-- Credit Limit vs. Default Rate
-
-## Project Structure
-
-```text
-Credit-Risk-Analysis/
-│
-├── Credit_Risk_Analysis.ipynb
-├── README.md
-│
-├── charts/
-│   ├── README.md
-│   ├── repayment_default_chart.png
-│   ├── age_default_chart.png
-│   └── credit_limit_default_chart.png
-│
-└── reports/
-    ├── README.md
-    └── Sahil_Kumar_Credit_Risk_Analysis_Case_Study.pdf
-```
+- `Credit_Risk_Analysis.ipynb` — Complete analysis and ML workflow
+- `credit_risk_model.pkl` — Saved trained model
+- `charts/` — Project visualizations
+- `reports/` — Case study PDF
 
 ## Limitations
 
-- The analysis identifies associations, not causal relationships.
-- Some repayment-status groups have very small sample sizes.
-- The results are exploratory and should not be used directly for real lending decisions.
-- Further validation and fairness analysis are needed before building a real credit-risk system.
+- Logistic Regression may not capture complex nonlinear relationships.
+- Class imbalance affects model performance.
+- Higher recall comes with more false positives.
+- Further validation and fairness testing are needed.
+- This educational model is not intended for real lending decisions.
 
 ## Future Improvements
 
-- Perform deeper statistical analysis.
-- Build a Logistic Regression classification model.
-- Evaluate model performance using precision, recall, F1-score, and ROC-AUC.
-- Explore model interpretability and fairness.
-
-## Author
-
-**Sahil Kumar**
-
-B.Tech CSE – Data Science
-
-- GitHub: https://github.com/Sahil00096
-- LinkedIn: https://www.linkedin.com/in/sahil-kumar-753480430/
+- Compare Random Forest and other classification models.
+- Perform feature importance analysis.
+- Improve model validation and fairness evaluation.
+- Build an interactive prediction dashboard.
 
 ---
 
-*This project was developed as a practical learning project to strengthen my skills in data science and exploratory data analysis.*
+**Created by Sahil Kumar | B.Tech CSE (Data Science)**
